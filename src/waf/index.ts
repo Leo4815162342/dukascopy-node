@@ -3,7 +3,7 @@ import { assertDataUrl, decodeData } from './data';
 import { DukascopyAccessDeniedError, WafChallengeError, WafTokenError } from './errors';
 import { isValidSession, WafSession, WafTokenCache } from './token-cache';
 import debug from 'debug';
-import { DATA_API_REFERER, DATA_API_USER_AGENT } from '../config/data-api';
+import { DATA_API_ORIGIN, DATA_API_REFERER, DATA_API_USER_AGENT } from '../config/data-api';
 
 export type WafMode = 'auto' | 'off';
 export { DukascopyAccessDeniedError, WafChallengeError, WafTokenError } from './errors';
@@ -110,6 +110,7 @@ export function createHeadlessWafFetcher(options: WafFetcherOptions = {}) {
         headers: {
           accept: 'application/json',
           referer: DATA_API_REFERER,
+          origin: DATA_API_ORIGIN,
           'user-agent': session?.userAgent ?? DATA_API_USER_AGENT,
           ...(session ? { cookie: `aws-waf-token=${session.token}` } : {})
         },
