@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'fs';
 import { resolve } from 'path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { chromium } from 'playwright-core';
+import { DATA_API_REFERER } from '../config/data-api';
 import { acquireChromeSession } from './browser-token';
 import { DukascopyAccessDeniedError, WafTokenError } from './errors';
 
@@ -67,7 +68,7 @@ describe('Headless browser token acquisition', () => {
     expect(page.goto).toHaveBeenCalledWith(url, {
       waitUntil: 'domcontentloaded',
       timeout: 60_000,
-      referer: 'https://widgets.dukascopy.com/en/historical-data-export'
+      referer: DATA_API_REFERER
     });
     expect(browser.close).toHaveBeenCalledTimes(1);
   });
