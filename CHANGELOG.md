@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.52.0](https://github.com/Leo4815162342/dukascopy-node/compare/v1.51.1...v1.52.0) (2026-12-02)
+
+
+### Features
+
+* update fetcher ([#269](https://github.com/Leo4815162342/dukascopy-node/issues/269)) ([03fee40](https://github.com/Leo4815162342/dukascopy-node/commit/03fee404ff63349be0ec884a9844b5f97402ef15))
+
 ### [1.51.1](https://github.com/Leo4815162342/dukascopy-node/compare/v1.51.0...v1.51.1) (2026-10-28)
 
 
