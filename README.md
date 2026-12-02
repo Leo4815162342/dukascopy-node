@@ -1816,4 +1816,4 @@ const { getRealTimeRates } = require('dukascopy-node');
 
 #### ⚖️ Legal Disclaimer
 
-`dukascopy-node` is not affiliated, endorsed, or vetted by Dukascopy Bank SA. It's an open-source tool that uses Dukascopy's publicly available APIs, and is intended for research and educational purposes.
+`dukascopy-node` is not affiliated, endorsed, or vetted by Dukascopy Bank SA. It uses Dukascopy's publicly available APIs and is intended for research and educational purposes.

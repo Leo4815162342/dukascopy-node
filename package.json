@@ -6,7 +6,8 @@
   "module": "dist/esm/index.js",
   "types": "dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "NOTICES"
   ],
   "bin": {
     "dukascopy-cli": "./dist/cli/index.js",
@@ -29,7 +30,7 @@
     "name": "Leonid Pyrlia",
     "url": "https://www.linkedin.com/in/leonid-pyrlia/"
   },
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "https://github.com/Leo4815162342/dukascopy-node"
