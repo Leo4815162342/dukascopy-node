@@ -2,7 +2,7 @@ import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { describe, expect, it, vi } from 'vitest';
 import { createHeadlessWafFetcher, DukascopyAccessDeniedError, WafChallengeError } from '.';
-import { DATA_API_REFERER, DATA_API_USER_AGENT } from '../config/data-api';
+import { DATA_API_ORIGIN, DATA_API_REFERER, DATA_API_USER_AGENT } from '../config/data-api';
 
 const url = 'https://jetta.dukascopy.com/v1/candles/minute/EUR-USD/BID/2026/7/10';
 const fixtures = resolve(__dirname, '../__mocks__/fixtures');
@@ -61,6 +61,7 @@ describe('Headless WAF prototype transport', () => {
     expect(fetchFn).toHaveBeenCalledWith(url, {
       headers: {
         accept: 'application/json',
+        origin: DATA_API_ORIGIN,
         referer: DATA_API_REFERER,
         cookie: 'aws-waf-token=first-token',
         'user-agent': 'Headless test browser'
@@ -70,11 +71,12 @@ describe('Headless WAF prototype transport', () => {
     });
   });
 
-  it('sends the export widget Referer and a browser User-Agent without a token', async () => {
+  it('sends the configured request headers without a token', async () => {
     const { client, acquireSession, fetchFn } = setup();
     expect((await client.fetchResponse(url)).status).toBe(200);
     expect(fetchFn.mock.calls[0][1]?.headers).toEqual({
       accept: 'application/json',
+      origin: DATA_API_ORIGIN,
       referer: DATA_API_REFERER,
       'user-agent': DATA_API_USER_AGENT
     });
@@ -92,6 +94,7 @@ describe('Headless WAF prototype transport', () => {
     expect(acquireSession).toHaveBeenCalledTimes(2);
     expect(fetchFn.mock.calls[1][1]?.headers).toEqual({
       accept: 'application/json',
+      origin: DATA_API_ORIGIN,
       referer: DATA_API_REFERER,
       cookie: 'aws-waf-token=second-token',
       'user-agent': 'Second browser'

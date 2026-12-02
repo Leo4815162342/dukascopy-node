@@ -3,6 +3,7 @@ import { join, resolve } from 'path';
 import { tmpdir } from 'os';
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getHistoricalRates, getRealTimeRates, WafChallengeError } from '../index';
+import { DATA_API_ORIGIN, DATA_API_REFERER } from '../config/data-api';
 import { validateConfigNode } from '../config-validator';
 import { run } from '../cli/cli';
 import { acquireChromeSession } from './browser-token';
@@ -45,18 +46,9 @@ afterAll(() => rmSync(outputDir, { recursive: true, force: true }));
 
 describe('Node and CLI WAF integration', () => {
   it.each(['node', 'cli'] as const)(
-    '%s uses the export widget request context without a token or browser',
+    '%s sends the configured request headers without a token or browser',
     async client => {
-      const fetchMock = vi.fn<typeof fetch>(async (_input, init) => {
-        const headers = new Headers(init?.headers);
-        if (
-          headers.get('referer') !== 'https://widgets.dukascopy.com/en/historical-data-export' ||
-          !/Chrome\/\d+\./.test(headers.get('user-agent') || '')
-        ) {
-          return new Response('', { status: 403 });
-        }
-        return json();
-      });
+      const fetchMock = vi.fn<typeof fetch>(async () => json());
       vi.stubGlobal('fetch', fetchMock);
       if (client === 'node') {
         expect((await getHistoricalRates({ ...base })).length).toBeGreaterThan(0);
@@ -73,17 +65,21 @@ describe('Node and CLI WAF integration', () => {
           '-t',
           'm1',
           '--waf-token-cache-path',
-          join(outputDir, 'unused-widget-token.json'),
+          join(outputDir, 'request-headers-token.json'),
           '--directory',
           outputDir,
           '--file-name',
-          'widget-context'
+          'request-headers'
         ]);
-        const rows = JSON.parse(readFileSync(join(outputDir, 'widget-context.json'), 'utf8'));
+        const rows = JSON.parse(readFileSync(join(outputDir, 'request-headers.json'), 'utf8'));
         expect(rows.length).toBeGreaterThan(0);
       }
       expect(fetchMock).toHaveBeenCalledTimes(1);
-      expect(fetchMock.mock.calls[0][1]?.headers).not.toHaveProperty('cookie');
+      const headers = new Headers(fetchMock.mock.calls[0][1]?.headers);
+      expect(headers.get('origin')).toBe(DATA_API_ORIGIN);
+      expect(headers.get('referer')).toBe(DATA_API_REFERER);
+      expect(headers.get('user-agent')).toMatch(/Chrome\/\d+\./);
+      expect(headers.has('cookie')).toBe(false);
       expect(acquireChromeSession).not.toHaveBeenCalled();
     }
   );
