@@ -19,6 +19,8 @@
 
 ***
 
+**Commercial use requires a 30% share of revenue attributable to the use.** This includes resale, commercial products and services, and internal business use. If the revenue base cannot be determined, agree on it with Leonid Pyrlia in writing before commercial use begins. Noncommercial use is free. See the [license terms](./LICENSE).
+
 ## 🚀 Installation
 
 <table>
@@ -1816,4 +1818,4 @@ const { getRealTimeRates } = require('dukascopy-node');
 
 #### ⚖️ Legal Disclaimer
 
-`dukascopy-node` is not affiliated, endorsed, or vetted by Dukascopy Bank SA. It's an open-source tool that uses Dukascopy's publicly available APIs, and is intended for research and educational purposes.
+`dukascopy-node` is not affiliated, endorsed, or vetted by Dukascopy Bank SA. It uses Dukascopy's publicly available APIs and is intended for research and educational purposes.
