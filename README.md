@@ -19,8 +19,6 @@
 
 ***
 
-**Commercial use requires a 30% share of revenue attributable to the use.** This includes resale, commercial products and services, and internal business use. If the revenue base cannot be determined, agree on it with Leonid Pyrlia in writing before commercial use begins. Noncommercial use is free. See the [license terms](./LICENSE).
-
 ## 🚀 Installation
 
 <table>
