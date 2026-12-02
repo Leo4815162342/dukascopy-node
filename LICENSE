@@ -2,6 +2,9 @@ dukascopy-node Commercial Use Revenue Share License
 
 Copyright (c) 2026 the Leonid Pyrlia
 
+This license applies to distributions of dukascopy-node v1.52.0 and later
+that include these terms.
+
 Permission
 
 You may use, copy, modify, and distribute the dukascopy-node package and its
@@ -38,16 +41,22 @@ fees. If a covered offering is bundled with unrelated items, allocate the
 bundle price in proportion to the items' fair standalone values and count the
 covered offering's share. Count each receipt only once.
 
-Include amounts collected on your behalf. Deduct only refunds actually issued
-and sales taxes or VAT collected and remitted. Calculate the royalty before
-deducting marketplace fees, payment processing fees, or other business expenses.
+Include amounts collected on your behalf. The only permitted deductions are
+sales taxes or VAT collected and remitted, and refunds as described below.
+Calculate the royalty before deducting marketplace fees, payment processing
+fees, or other business expenses.
+
+If you issue a refund before paying the royalty on a receipt, deduct the
+refunded portion of covered revenue when calculating that royalty. If you
+issue a refund after paying the royalty, you may credit only the royalty
+already paid on the refunded portion against your next payment. Count each
+refund only once, either as a deduction or as a credit.
 
 Within 30 days after the end of each calendar quarter in which you receive
 covered revenue, send the Author a statement showing the receipts,
-deductions, any allocation, and the royalty due. Pay that amount by the same
-deadline. You may credit refunds issued in a later quarter against your next
-payment. For revenue share agreements and payment instructions, contact
-the Author at https://www.linkedin.com/in/leonid-pyrlia/.
+deductions, credits, any allocation, and the royalty due. Pay that amount by
+the same deadline. For revenue share agreements and payment instructions,
+contact the Author at https://www.linkedin.com/in/leonid-pyrlia/.
 
 Warranty and liability
 
@@ -59,8 +68,7 @@ arising from the Software or its use.
 
 Earlier releases and third-party material
 
-This license governs the package as a whole. Anyone may continue to use and
-sell copies of earlier MIT releases, including v1.51.1, under the MIT license.
-Material incorporated from those releases retains its MIT permissions. Include
+Prior MIT grants, including those for v1.51.1, continue to apply to the
+copies and material distributed under those grants. Include
 the MIT notice in NOTICES when redistributing copies or substantial portions
 of that material. Other third-party material retains its applicable license.
