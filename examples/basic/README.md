@@ -2,6 +2,22 @@
 
 There are three basic output formats: `array`, `json` and `csv`
 
+### Compare the saved daily bars in a browser
+
+Copy [index.html](index.html), `basic-json.output.json` and `basic-array.output.json`
+into an empty directory outside the checkout. With Node.js 22.12+ run the following there.
+
+```sh
+npm init -y
+npm install vite@6 https://github.com/OpenByteInc/dinger-charts/releases/download/v0.1.0/dinger-charts-0.1.0.tgz
+npx vite
+```
+
+Open the local URL in a WebGL 2 browser. Switch formats to check that both give
+the same EUR/USD bars and UTC gaps. The array order is timestamp (milliseconds),
+open, high, low, close and volume. The example preserves gaps in the source data.
+Dinger Charts estimates volume at price from each daily range.
+
 ### [basic-array.js](https://github.com/Leo4815162342/dukascopy-node/blob/master/examples/basic/basic-array.js)
 
 ```javascript

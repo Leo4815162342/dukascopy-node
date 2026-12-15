@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EUR/USD daily bars · February 2021</title>
+    <style>
+      body { max-width: 72rem; margin: 1rem auto; padding: 0 1rem; font: 1rem/1.5 system-ui, sans-serif; }
+      h1 { font-size: 1.3rem; }
+      input, select { max-width: 100%; font: inherit; }
+      #chart { height: clamp(340px, 65vh, 720px); }
+    </style>
+  </head>
+  <body>
+    <h1>EUR/USD daily bars · February 2021</h1>
+    <label>Rate format
+      <select id="format">
+        <option value="json">JSON objects</option>
+        <option value="array">Arrays</option>
+      </select>
+    </label>
+    <p id="summary" role="status"></p>
+    <p>Volume by price is estimated from each daily range. Dates are in UTC.</p>
+    <div id="chart"></div>
+
+    <script type="module">
+      import { createDingerChart } from 'dinger-charts';
+      import 'dinger-charts/style.css';
+      import objects from './basic-json.output.json';
+      import tuples from './basic-array.output.json';
+
+      const chart = createDingerChart(document.querySelector('#chart'), {
+        view: 'terrain',
+        pricePrecision: 5,
+        priceUnit: 'USD',
+        timeZone: 'UTC',
+        observations: false,
+        theme: { mode: 'light' },
+      });
+
+      const format = document.querySelector('#format');
+      function render() {
+        const bars = format.value === 'json' ? objects : tuples.map(
+          ([timestamp, open, high, low, close, volume]) => ({
+            timestamp, open, high, low, close, volume,
+          })
+        );
+        chart.setData(bars).fitContent();
+
+        const day = ms => new Date(ms).toISOString().slice(0, 10);
+        const gaps = bars.slice(1).filter((bar, i) => bar.timestamp - bars[i].timestamp > 86400000);
+        document.querySelector('#summary').textContent =
+          bars.length + ' daily bars. Gaps of more than one day before ' +
+          gaps.map(bar => day(bar.timestamp)).join(', ') + '.';
+      }
+
+      format.addEventListener('change', render);
+      render();
+    </script>
+  </body>
+</html>
